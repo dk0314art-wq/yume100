@@ -5,7 +5,7 @@
 'use strict';
 
 /* ---------- 定数 ---------- */
-const APP_VERSION = '1.1.3';
+const APP_VERSION = '1.2.0';
 const GOAL = 100;
 const MILESTONES = [10, 25, 50, 75, 100];
 const NS = 'http://www.w3.org/2000/svg';
@@ -585,7 +585,35 @@ function watchKeyboard() {
     if (!(a && a.matches && a.matches('input, textarea'))) root.classList.remove('typing');
   }, 50));
 }
+/* ふつうのアプリと同じ触り心地：指で広げる拡大を止め、画面全体のびよんと引っぱる動きも止める（中身だけスクロール） */
+function lockAppGestures() {
+  const stop = e => e.preventDefault();
+  ['gesturestart', 'gesturechange', 'gestureend'].forEach(t => document.addEventListener(t, stop, { passive: false }));
+  const canScroll = (el, dy, dx) => {
+    for (let n = el; n && n !== document.body; n = n.parentElement) {
+      const cs = getComputedStyle(n);
+      if (dy && /(auto|scroll)/.test(cs.overflowY) && n.scrollHeight > n.clientHeight + 1) {
+        if ((dy > 0 && n.scrollTop > 0) || (dy < 0 && n.scrollTop + n.clientHeight < n.scrollHeight - 1)) return true;
+        return n.matches('#view, .sheet-body'); // 端でも、その中だけで止まる（overscroll-behavior: contain）
+      }
+      if (dx && /(auto|scroll)/.test(cs.overflowX) && n.scrollWidth > n.clientWidth + 1) return true;
+    }
+    return false;
+  };
+  let sx = 0, sy = 0;
+  document.addEventListener('touchstart', e => { if (e.touches.length === 1) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; } }, { passive: true });
+  document.addEventListener('touchmove', e => {
+    if (e.touches.length > 1) { e.preventDefault(); return; }
+    const t = e.touches[0];
+    const dy = t.clientY - sy, dx = t.clientX - sx;
+    const vertical = Math.abs(dy) >= Math.abs(dx);
+    if (e.target.closest && e.target.closest('.sheet-header')) return; // シートを下へ引いて閉じる操作
+    if (!canScroll(e.target, vertical ? dy : 0, vertical ? 0 : dx)) e.preventDefault();
+  }, { passive: false });
+  // ダブルタップの拡大は touch-action: manipulation と viewport の設定で止める（連続タップは消さない）
+}
 function buildChrome() {
+  lockAppGestures();
   watchKeyboard();
   const nav = $('#tabbar');
   nav.replaceChildren(...TABS.map(t => {

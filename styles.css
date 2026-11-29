@@ -68,8 +68,20 @@ body {
   font: 16px/1.55 var(--font);
   -webkit-font-smoothing: antialiased;
   -webkit-tap-highlight-color: transparent;
-  overscroll-behavior-y: none;
+  overscroll-behavior: none;
+  /* アプリと同じ触り心地：拡大しない・長押しで文字選択やコピーのメニューを出さない */
+  touch-action: manipulation;
+  -webkit-user-select: none; user-select: none;
+  -webkit-touch-callout: none;
 }
+html { overscroll-behavior: none; touch-action: manipulation; }
+/* 文字を入れる所と、読む文章は選べるまま */
+input, textarea, .detail-title, .detail-sec-text, .step-text, .ach-quote, .tl-quote, .prompt-q, .dialog-msg {
+  -webkit-user-select: text; user-select: text; -webkit-touch-callout: default;
+}
+img { -webkit-user-drag: none; -webkit-touch-callout: none; }
+/* 入力で勝手に拡大しないよう、入力の文字はどれも16px以上 */
+input, textarea, select { font-size: max(16px, 1em); }
 body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--bar); }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; touch-action: manipulation; -webkit-user-select: none; user-select: none; }
 button:disabled { opacity: .5; cursor: default; }
