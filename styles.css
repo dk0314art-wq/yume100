@@ -188,7 +188,7 @@ img { max-width: 100%; display: block; }
 /* 今日の夢 */
 .today { position: relative; min-height: 200px; border-radius: var(--r-xl); overflow: hidden; background: var(--surface); box-shadow: var(--shadow); isolation: isolate; display: flex; }
 .today-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
-.today-scrim { position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgba(0, 0, 0, .62), rgba(0, 0, 0, .08) 62%, rgba(0, 0, 0, .18)); }
+.today-scrim { position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgba(0, 0, 0, .62), rgba(0, 0, 0, .08) 58%, rgba(0, 0, 0, .32)); }
 .today .today-ph { position: absolute; inset: 0; z-index: -1; border-radius: 0; }
 .today .today-ph .ic { position: absolute; right: 14px; top: 46px; width: 84px; height: 84px; stroke-width: 1.2; opacity: .28; }
 .today-content { flex: 1; display: flex; flex-direction: column; justify-content: space-between; padding: 14px 16px 16px 18px; min-width: 0; }
@@ -568,3 +568,5 @@ html.rm .sheet-layer:not(.open) .sheet { transform: translateY(104%); }
 html.typing .tabbar { transform: translateY(110%); }
 .tabbar { transition: transform .2s var(--ease); }
 html.kb-open .sheet-body { padding-bottom: 16px; }
+/* シートを開いているときは、お知らせを上に出す（下のボタンを隠さない） */
+html.locked .toasts { bottom: auto; top: calc(env(safe-area-inset-top, 0px) + 64px); }
