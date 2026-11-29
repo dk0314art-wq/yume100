@@ -5,7 +5,7 @@
 'use strict';
 
 /* ---------- 定数 ---------- */
-const APP_VERSION = '1.1.1';
+const APP_VERSION = '1.1.2';
 const GOAL = 100;
 const MILESTONES = [10, 25, 50, 75, 100];
 const NS = 'http://www.w3.org/2000/svg';
@@ -596,18 +596,19 @@ function buildChrome() {
     return h('button', { type: 'button', class: 'tab', 'data-tab': t.id, onclick: () => go(t.id) },
       icon(t.icon), h('span', { class: 'tab-label', text: t.label }));
   }));
-  window.addEventListener('scroll', onScroll, { passive: true });
+  $('#view').addEventListener('scroll', onScroll, { passive: true });
 }
 function onScroll() {
-  $('#topbar').classList.toggle('show', window.scrollY > 56);
+  $('#topbar').classList.toggle('show', scroller().scrollTop > 56);
 }
 function go(tab, opts = {}) {
-  if (S.tab !== tab) S.scroll[S.tab] = window.scrollY;
+  if (S.tab !== tab) S.scroll[S.tab] = scroller().scrollTop;
   const changed = S.tab !== tab;
   S.tab = tab;
   render();
-  window.scrollTo(0, opts.keepScroll ? (S.scroll[tab] || 0) : (changed ? (S.scroll[tab] || 0) : window.scrollY));
-  if (opts.top) window.scrollTo(0, 0);
+  const sc = scroller();
+  sc.scrollTop = opts.keepScroll ? (S.scroll[tab] || 0) : (changed ? (S.scroll[tab] || 0) : sc.scrollTop);
+  if (opts.top) sc.scrollTop = 0;
   onScroll();
 }
 function render() {
@@ -625,7 +626,9 @@ function render() {
   void view.offsetWidth;
   view.classList.add('enter');
 }
-function rerender() { const y = window.scrollY; render(); window.scrollTo(0, y); }
+function rerender() { const sc = scroller(); const y = sc.scrollTop; render(); sc.scrollTop = y; }
+/** 画面の中で動くのは #view だけ（下のタブは動かない） */
+function scroller() { return $('#view'); }
 
 function pageHeader(title, sub, extra) {
   return h('header', { class: 'page-head' },
