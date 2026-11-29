@@ -1,6 +1,6 @@
 /* 夢100リスト — オフライン用。アプリの部品を端末にしまい、電波がなくても開けるようにする。
  * 夢と写真は IndexedDB にあり、ここでは扱わない。部品を直したら VERSION を上げる。 */
-const VERSION = 'dream100-v1.1.2';
+const VERSION = 'dream100-v1.1.3';
 const SHELL = ['./', './index.html', './styles.css', './app.js', './manifest.webmanifest',
   './icons/icon.svg', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon.png'];
 

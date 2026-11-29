@@ -5,7 +5,7 @@
 'use strict';
 
 /* ---------- 定数 ---------- */
-const APP_VERSION = '1.1.2';
+const APP_VERSION = '1.1.3';
 const GOAL = 100;
 const MILESTONES = [10, 25, 50, 75, 100];
 const NS = 'http://www.w3.org/2000/svg';
